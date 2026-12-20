@@ -1,8 +1,9 @@
+import Hero from "@/components/home/Hero";
+
 function HomePage() {
   return (
     <main>
-      <h1>به DONÉA خوش آمدید</h1>
-      <p>زیبایی، به سبک تو</p>
+      <Hero />
     </main>
   );
 }
