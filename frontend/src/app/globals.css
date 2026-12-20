@@ -1,29 +1,104 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand Colors */
+  --color-primary: #713c4b;
+  --color-primary-dark: #542b38;
+  --color-primary-light: #a56d7a;
+
+  /* Neutral Colors */
+  --color-background: #faf6f0;
+  --color-surface: #fffdf9;
+  --color-surface-soft: #f3ebe4;
+
+  /* Text Colors */
+  --color-text: #3e3030;
+  --color-text-muted: #887a76;
+
+  /* Accent Colors */
+  --color-gold: #b89565;
+  --color-border: #eadfd6;
+  --color-header: #ead8d0;
+
+  /* Layout */
+  --container-width: 1200px;
+  --page-gutter: 22px;
+
+  /* Effects */
+  --shadow-soft: 0 4px 20px rgba(74, 48, 53, 0.06);
+}
+
+/* Reset */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
 html {
   min-height: 100%;
+ 
 }
+
 body {
-  min-height: 100%;
+  /* min-width: 280px; */
+  min-height: 100vh;
+  height:auto;
+  margin: 0 ;
   overflow-x: hidden;
+  font-family: "Vazirmatn", sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
+
 a {
   text-decoration: none;
   color: inherit;
 }
+
 button {
   cursor: pointer;
 }
+
 button,
 input,
 textarea,
 select {
   font: inherit;
 }
+
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Shared Container */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  padding-inline: var(--page-gutter);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}
+@media (max-width: 300px) {
+  :root {
+    --page-gutter: 10px;
+  }
 }

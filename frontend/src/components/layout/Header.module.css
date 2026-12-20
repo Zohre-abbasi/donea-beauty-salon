@@ -1,0 +1,207 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  min-height: 38px;
+  padding-inline: var(--page-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(234, 216, 208, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+.logoWrapper {
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 60px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.navigation {
+  display: block;
+}
+
+.mobileNavigation {
+  display: none;
+}
+.navigation ul {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  list-style-type: none;
+}
+.navigation a {
+  position: relative;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease,
+    font-size 0.25s ease;
+}
+
+.navigation a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.navigation a:hover {
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  font-size:15px;
+  
+}
+
+.navigation a:hover::after {
+  width: 100%;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.loginButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.loginButton:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+.loginIcon {
+  width: 17px;
+  height: 17px;
+}
+.bookingButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+.bookingButton:hover {
+  background-color: var(--color-primary-dark);
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-height: 45px;
+  }
+
+  .navigation ul {
+    gap: 16px;
+  }
+
+  .navigation a {
+    font-size: clamp(10px, 1.4vw, 13px);
+  }
+
+  .logo {
+    width: 40px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+  .loginButton {
+    padding: 6px 9px;
+    font-size: clamp(10px, 1.6vw, 15px);
+  }
+  .loginIcon {
+    width: 15px;
+    height: 15px;
+  }
+  .bookingButton {
+    padding: 6px 9px;
+    font-size: clamp(10px, 1.6vw, 15px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .navigation {
+    display: none;
+  }
+  .loginButton {
+    padding: 5px 8px;
+    font-size: calc(8px, 2.7vw, 11px);
+    gap: 5px;
+  }
+
+  .loginIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bookingButton {
+    padding: 5px 8px;
+    font-size: calc(8px, 2.7vw, 11px);
+  }
+}
+@media (max-width: 300px) {
+  .header {
+    /* padding-inline: 12px; */
+    min-height: 30px;
+  }
+
+  .logo {
+    width: 30px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .loginButton {
+    padding: 3px 5px;
+    font-size: 8px;
+    gap: 3px;
+  }
+
+  .loginIcon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .bookingButton {
+    padding: 3px 5px;
+    font-size: 8px;
+  }
+}

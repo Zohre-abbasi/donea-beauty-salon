@@ -1,4 +1,7 @@
 import "./globals.css";
+import Header from "@/components/layout/Header";
+import MobileBottomNavigation from "@/components/layout/MobileBottomNavigation";
+
 export const metadata = {
   title: {
     default: "DONÉA | زیبایی، به سبک تو",
@@ -7,10 +10,15 @@ export const metadata = {
   description:
     "DONÉA، تجربه‌ای متفاوت از خدمات زیبایی و رزرو آنلاین سالن زیبایی.",
 };
+
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <MobileBottomNavigation />
+      </body>
     </html>
   );
 }
