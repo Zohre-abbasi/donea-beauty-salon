@@ -1,0 +1,532 @@
+.loginButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.loginButton:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.loginIcon {
+  width: 17px;
+  height: 17px;
+}
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(40, 27, 33, 0.55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: 0 20px 60px rgba(50, 30, 38, 0.22);
+  animation: modalAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modalHero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 24px;
+  background: linear-gradient(120deg, #45232f 0%, #653442 48%, #814b58 100%);
+}
+.modalBrand {
+  display: block;
+  margin-bottom: 14px;
+  color: #fff8f0;
+  font-size: 30px;
+  font-weight: 500;
+  font-family: Georgia, serif;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-shadow: 0 1px 1px rgba(184, 149, 101, 0.12);
+  direction: ltr;
+}
+.brandTagline {
+  margin-top: 9px;
+  color: #d9b99b;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  line-height: 1.5;
+  direction: ltr;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f3ebe4;
+  color: #88766e;
+  font-size: 18px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.closeButton:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+.modalContent {
+  padding: 30px 32px 28px;
+}
+
+.modalHeader {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.modalHeader h2 {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.modalHeader p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form label {
+  color: #66504d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #e8d9cb;
+  border-radius: 9px;
+  outline: none;
+  background: rgba(255, 253, 249, 0.85);
+  color: #49363a;
+  font-size: 14px;
+  direction: ltr;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form input:focus {
+  border-color: #a56d7a;
+  background: #fffdf9;
+  box-shadow:
+    0 0 0 3px rgba(113, 60, 75, 0.08),
+    0 3px 12px rgba(113, 60, 75, 0.06);
+}
+
+.form input::placeholder {
+  color: #b7aaa5;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(115deg, #713c4b, #895160, #713c4b);
+  background-size: 200% 100%;
+  box-shadow: 0 5px 15px rgba(113, 60, 75, 0.17);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-position 0.35s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.submitButton:hover {
+  background-position: 100% 0;
+  box-shadow: 0 7px 20px rgba(113, 60, 75, 0.25);
+  transform: translateY(-1px);
+}
+
+.backButton {
+  align-self: center;
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  color: #895160;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+.backButton:hover {
+  color: #542b38;
+}
+
+.terms {
+  margin-top: 24px;
+  color: #a18e85;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+.error {
+  display: block;
+  width: 100%;
+  color: #b44355;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: right;
+  margin-top: 5px;
+  animation: errorFadeIn 0.25s ease;
+}
+
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.phoneInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  border: 1px solid #e8d9cb;
+  border-radius: 9px;
+  background: rgba(255, 253, 249, 0.85);
+  direction: ltr;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.phoneInputWrapper:focus-within {
+  border-color: #a56d7a;
+  background: #fffdf9;
+  box-shadow:
+    0 0 0 3px rgba(113, 60, 75, 0.08),
+    0 3px 12px rgba(113, 60, 75, 0.06);
+}
+
+.phoneInputWrapper input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  direction: ltr;
+  text-align: left;
+}
+
+.phoneInputWrapper input:focus {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.otpInputs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.otpInputs input {
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #e3d6d8;
+  border-radius: 9px;
+  background-color: #fffdfb;
+  color: #653442;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.otpInputs input:focus {
+  border-color: #814b58;
+  box-shadow: 0 0 0 3px rgba(129, 75, 88, 0.1);
+}
+.submitButton:disabled {
+  background: linear-gradient(115deg, #c5a5ad, #d0b1b8, #c5a5ad);
+  background-size: 200% 100%;
+  color: #fff8f5;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+.submitButton:disabled:hover {
+  background-position: 0 0;
+  box-shadow: none;
+  transform: none;
+}
+.resendSection {
+  min-height: 24px;
+  margin-bottom: 4px;
+  text-align: center;
+  direction: ltr;
+}
+
+.resendSection p {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.resendSection span {
+  color: #895160;
+  font-weight: 700;
+  direction: ltr;
+  /* direction: rtl; */
+  display: inline-block;
+}
+
+.resendButton {
+  border: none;
+  background: transparent;
+  color: #895160;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.resendButton:hover {
+  color: #542b38;
+}
+@media (max-width: 768px) {
+  .loginButton {
+    padding: 6px 9px;
+    font-size: clamp(10px, 1.6vw, 15px);
+  }
+
+  .loginIcon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loginButton {
+    padding: 5px 8px;
+    font-size: clamp(8px, 2.7vw, 11px);
+    gap: 5px;
+  }
+
+  .loginIcon {
+    width: 14px;
+    height: 14px;
+  }
+  .closeButton {
+    width: 25px;
+    height: 25px;
+    font-size: clamp(15px, 4.8vw, 19px);
+  }
+  .modalHero {
+    padding: 20px 16px 18px;
+  }
+
+  .modalHeader {
+    margin-bottom: 20px;
+  }
+  .modalBrand {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .modalHeader h2 {
+    font-size: clamp(12px, 3.5vw, 18px);
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .modalHeader p {
+    font-size: clamp(9px, 2.8vw, 13px);
+    line-height: 1.8;
+  }
+  .brandTagline {
+    margin-top: 7px;
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: 0.2em;
+  }
+
+  .modalContent {
+    padding: 22px 32px 28px;
+  }
+  .form {
+    gap: 7px;
+  }
+
+  .form label {
+    font-size: clamp(10px, 3vw, 12px);
+  }
+
+  .form input {
+    height: 38px;
+    padding: 0 12px;
+    font-size: clamp(10px, 3vw, 14px);
+  }
+  .submitButton {
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 5px;
+    font-size: clamp(10px, 3vw, 14px);
+    font-weight: 600;
+  }
+
+  .backButton {
+    margin-top: 8px;
+    font-size: clamp(10px, 3vw, 14px);
+  }
+
+  .terms {
+    margin-top: 10px;
+    font-size: clamp(9px, 2.8vw, 13px);
+    line-height: 1.8;
+    text-align: center;
+  }
+  .error {
+    font-size: 10px;
+  }
+  .otpInputs {
+    gap: 7px;
+    margin: 10px 0;
+  }
+
+  .otpInputs input {
+    width: clamp(30px, 9vw, 42px);
+    height: clamp(35px, 9vw, 42px);
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .phoneInputWrapper {
+    height: 38px;
+  }
+  
+}
+
+@media (max-width: 300px) {
+  .loginButton {
+    padding: 3px 5px;
+    font-size: 8px;
+    gap: 3px;
+  }
+
+  .loginIcon {
+    width: 11px;
+    height: 11px;
+  }
+  .modalContent {
+    padding: 18px;
+  }
+  .modalHero {
+    padding: 16px 12px 14px;
+  }
+  .modalBrand {
+    font-size: 14px;
+  }
+  .brandTagline {
+    font-size: 6px;
+  }
+  .modalHeader p,
+  .terms {
+    display: none;
+  }
+
+  .modalHeader {
+    margin-bottom: 11px;
+  }
+  .closeButton {
+    top: 6px;
+    left: 6px;
+  }
+  .otpInputs {
+    gap: 4px;
+    margin: 8px 0;
+  }
+
+  .otpInputs input {
+    width: clamp(21px, 10vw, 30px);
+    height: clamp(24px, 11vw, 34px);
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

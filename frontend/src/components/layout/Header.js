@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiUser } from "react-icons/fi";
+import LoginButton from "../auth/LoginButton";
 import styles from "./Header.module.css";
 
 function Header() {
@@ -39,10 +39,7 @@ function Header() {
 
       {/* Actions */}
       <div className={styles.actions}>
-        <button type="button" className={styles.loginButton}>
-          <FiUser className={styles.loginIcon} />
-          <span>ورود</span>
-        </button>
+        <LoginButton />
         <Link href="/booking" className={styles.bookingButton}>
           رزرو نوبت
         </Link>
