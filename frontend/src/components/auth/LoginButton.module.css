@@ -370,6 +370,28 @@
 .resendButton:hover {
   color: #542b38;
 }
+.testCodeBanner {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  padding: 10px 20px;
+  border-radius: 8px;
+
+  background-color: #f5e8e8;
+  color: #722f3e;
+
+  font-size: 14px;
+  direction: rtl;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.testCodeBanner strong {
+  margin-right: 5px;
+  letter-spacing: 2px;
+}
 @media (max-width: 768px) {
   .loginButton {
     padding: 6px 9px;
@@ -479,7 +501,15 @@
   .phoneInputWrapper {
     height: 38px;
   }
-  
+  .testCodeBanner {
+    top: 10px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 8px 12px;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 300px) {
@@ -528,5 +558,10 @@
     padding: 0;
     font-size: 13px;
     font-weight: 600;
+  }
+  .testCodeBanner {
+    top: 55px;
+    padding: 7px 10px;
+    font-size: 8px;
   }
 }

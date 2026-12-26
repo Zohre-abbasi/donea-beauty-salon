@@ -1,6 +1,7 @@
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import MobileBottomNavigation from "@/components/layout/MobileBottomNavigation";
+import Providers from "@/providers/Providers";
 
 export const metadata = {
   title: {
@@ -15,9 +16,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <Header />
-        {children}
-        <MobileBottomNavigation />
+        <Providers>
+          <Header />
+          {children}
+          <MobileBottomNavigation />
+        </Providers>
       </body>
     </html>
   );

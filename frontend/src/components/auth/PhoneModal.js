@@ -24,7 +24,7 @@ const normalizePhone = (value) => {
   return normalizeDigits(value).slice(0, 11);
 };
 
-function PhoneModal({ onSubmit, initialPhone }) {
+function PhoneModal({ onSubmit, phone, isPending, error }) {
   const {
     register,
     handleSubmit,
@@ -37,7 +37,7 @@ function PhoneModal({ onSubmit, initialPhone }) {
     reValidateMode: "onSubmit",
     defaultValues: {
       //   phone: "",
-      phone: initialPhone,
+      phone,
     },
   });
 
@@ -89,10 +89,20 @@ function PhoneModal({ onSubmit, initialPhone }) {
         {errors.phone && (
           <span className={styles.error}>{errors.phone.message}</span>
         )}
+        {error && (
+          <span className={styles.error}>
+            {error.response?.data?.message ||
+              "ارسال کد تأیید با مشکل مواجه شد. دوباره تلاش کنید."}
+          </span>
+        )}
 
-        <button type="submit" className={styles.submitButton}>
-          دریافت کد تأیید
-          <FiArrowRight />
+        <button
+          type="submit"
+          className={styles.submitButton}
+          disabled={isPending}
+        >
+          {isPending ? "در حال ارسال..." : "دریافت کد تأیید"}
+          {!isPending && <FiArrowRight />}
         </button>
       </form>
     </>
