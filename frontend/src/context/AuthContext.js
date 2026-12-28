@@ -1,6 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+
+import { refreshToken } from "@/services/authService";
 
 const AuthContext = createContext(null);
 
@@ -10,13 +12,60 @@ export function AuthProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
+  const sessionRestorePromise = useRef(null);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const hasSession = localStorage.getItem("donea_has_session") === "true";
+
+    if (!hasSession) {
+      setIsLoading(false);
+
+      return () => {
+        isActive = false;
+      };
+    }
+
+    if (!sessionRestorePromise.current) {
+      sessionRestorePromise.current = refreshToken();
+    }
+
+    sessionRestorePromise.current
+      .then((response) => {
+        if (!isActive) return;
+
+        setUser(response.user);
+        setAccessToken(response.accessToken);
+        setIsAuthenticated(true);
+      })
+      .catch((error) => {
+        if (error.response?.status === 401) {
+          localStorage.removeItem("donea_has_session");
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   const login = (userData, token) => {
+    localStorage.setItem("donea_has_session", "true");
+
     setUser(userData);
     setAccessToken(token);
     setIsAuthenticated(true);
   };
 
   const logout = () => {
+    localStorage.removeItem("donea_has_session");
+
     setUser(null);
     setAccessToken(null);
     setIsAuthenticated(false);

@@ -18,8 +18,17 @@ const normalizeDigits = (value) => {
     .replace(/\D/g, "");
 };
 
-function OtpModal({ phone, onBack }) {
-  const [otp, setOtp] = useState("");
+function OtpModal({
+  phone,
+  onBack,
+  onSubmit,
+  isPending,
+  error,
+  onResend,
+  isResending,
+  resendError,
+}) {
+  const [code, setCode] = useState("");
   const [remainingTime, setRemainingTime] = useState(120);
   const [otpError, setOtpError] = useState("");
 
@@ -38,23 +47,22 @@ function OtpModal({ phone, onBack }) {
   const handleOtpSubmit = (event) => {
     event.preventDefault();
 
-    if (otp.length !== 6) {
+    if (code.length !== 6) {
       setOtpError("لطفاً کد تأیید شش‌رقمی را وارد کنید.");
       return;
     }
 
     setOtpError("");
-
-    // اتصال API و بررسی صحت کد در مرحله بعد انجام می‌شود.
+    onSubmit(code);
   };
 
   const handleOtpChange = (event, index) => {
     const value = normalizeDigits(event.target.value).slice(0, 1);
 
-    const newOtp = otp.split("");
-    newOtp[index] = value;
+    const newCode = code.split("");
+    newCode[index] = value;
 
-    setOtp(newOtp.join(""));
+    setCode(newCode.join(""));
     setOtpError("");
 
     if (value && index < 5) {
@@ -64,10 +72,10 @@ function OtpModal({ phone, onBack }) {
 
   const handleOtpKeyDown = (event, index) => {
     if (event.key === "Backspace") {
-      if (otp[index]) {
-        const newOtp = otp.split("");
-        newOtp[index] = "";
-        setOtp(newOtp.join(""));
+      if (code[index]) {
+        const newCode = code.split("");
+        newCode[index] = "";
+        setCode(newCode.join(""));
       } else if (index > 0) {
         otpRefs.current[index - 1]?.focus();
       }
@@ -81,17 +89,21 @@ function OtpModal({ phone, onBack }) {
       event.clipboardData.getData("text"),
     ).slice(0, 6);
 
-    setOtp(pastedValue);
+    setCode(pastedValue);
     setOtpError("");
 
     const nextIndex = Math.min(pastedValue.length, 5);
     otpRefs.current[nextIndex]?.focus();
   };
 
-  const handleResendOtp = () => {
-    if (remainingTime > 0) return;
+  const handleResendOtp = async () => {
+    if (remainingTime > 0 || isResending) return;
 
-    setOtp("");
+    const isSent = await onResend();
+
+    if (!isSent) return;
+
+    setCode("");
     setOtpError("");
     setRemainingTime(120);
 
@@ -120,7 +132,7 @@ function OtpModal({ phone, onBack }) {
               type="text"
               inputMode="numeric"
               maxLength={1}
-              value={otp[index] || ""}
+              value={code[index] || ""}
               onChange={(event) => handleOtpChange(event, index)}
               onKeyDown={(event) => handleOtpKeyDown(event, index)}
               onPaste={handleOtpPaste}
@@ -130,6 +142,19 @@ function OtpModal({ phone, onBack }) {
         </div>
 
         {otpError && <span className={styles.error}>{otpError}</span>}
+        {error && (
+          <span className={styles.error}>
+            {error.response?.data?.message ||
+              "اعتبارسنجی کد با مشکل مواجه شد. لطفاً دوباره تلاش کنید."}
+          </span>
+        )}
+
+        {resendError && (
+          <span className={styles.error}>
+            {resendError.response?.data?.message ||
+              "ارسال مجدد کد با مشکل مواجه شد. لطفاً دوباره تلاش کنید."}
+          </span>
+        )}
 
         <div className={styles.resendSection}>
           {remainingTime > 0 ? (
@@ -146,8 +171,9 @@ function OtpModal({ phone, onBack }) {
               type="button"
               className={styles.resendButton}
               onClick={handleResendOtp}
+              disabled={isResending}
             >
-              ارسال مجدد کد
+              {isResending ? "در حال ارسال..." : "ارسال مجدد کد"}
             </button>
           )}
         </div>
@@ -155,10 +181,14 @@ function OtpModal({ phone, onBack }) {
         <button
           type="submit"
           className={styles.submitButton}
-          disabled={otp.length !== 6}
+          disabled={code.length !== 6 || isPending || isResending}
         >
-          تأیید و ورود
-          <FiArrowRight />
+          {isResending
+            ? "در حال ارسال کد..."
+            : isPending
+              ? "در حال بررسی..."
+              : "تأیید و ورود"}
+          {!isPending && !isResending && <FiArrowRight />}
         </button>
 
         <button type="button" className={styles.backButton} onClick={onBack}>

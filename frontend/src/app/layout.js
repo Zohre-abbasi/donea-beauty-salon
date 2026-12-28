@@ -12,6 +12,11 @@ export const metadata = {
     "DONÉA، تجربه‌ای متفاوت از خدمات زیبایی و رزرو آنلاین سالن زیبایی.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">

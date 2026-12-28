@@ -1,9 +1,10 @@
 .loginButton {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  direction: rtl;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 9px 10px;
   border: 1px solid var(--color-primary);
   border-radius: 8px;
   background-color: transparent;
@@ -24,6 +25,15 @@
 .loginIcon {
   width: 17px;
   height: 17px;
+}
+.userPhone {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  line-height: normal;
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
 }
 .modalOverlay {
   position: fixed;
@@ -235,7 +245,7 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 1.8;
-  text-align: right;
+  text-align: center;
   margin-top: 5px;
   animation: errorFadeIn 0.25s ease;
 }
@@ -353,7 +363,6 @@
   color: #895160;
   font-weight: 700;
   direction: ltr;
-  /* direction: rtl; */
   display: inline-block;
 }
 
@@ -392,6 +401,276 @@
   margin-right: 5px;
   letter-spacing: 2px;
 }
+
+.loadingSpinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(128, 45, 70, 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.accountWrapper {
+  position: relative;
+  display: inline-flex;
+  width: max-content;
+  direction: rtl;
+}
+.accountButton {
+  cursor: pointer;
+}
+.accountChevron {
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+  transition: transform 0.3s ease;
+}
+.accountChevronOpen {
+  transform: rotate(180deg);
+}
+.accountMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid #eadbd2;
+  border-radius: 10px;
+  background: #fffaf5;
+  box-shadow: 0 8px 22px rgba(69, 35, 47, 0.12);
+  animation: accountMenuAppear 0.22s ease;
+}
+@keyframes accountMenuAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.logoutMenuButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #854b59;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.logoutMenuButton svg {
+  width: 17px;
+  height: 17px;
+}
+.logoutMenuButton:hover {
+  background: #f5eae7;
+  color: #542b38;
+}
+.logoutOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(38, 24, 30, 0.62);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: logoutOverlayAppear 0.3s ease;
+}
+@keyframes logoutOverlayAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.logoutModal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 38px 34px 32px;
+  overflow: hidden;
+  border: 1px solid #e8d8ca;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, #fff8f0 0%, transparent 55%), #fffdf9;
+  box-shadow:
+    0 25px 70px rgba(30, 15, 22, 0.25),
+    0 2px 8px rgba(113, 60, 75, 0.06);
+  text-align: center;
+  direction: rtl;
+  animation: logoutModalAppear 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes logoutModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.logoutCloseButton {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #eee2d8;
+  border-radius: 50%;
+  background: #faf4ed;
+  color: #806d69;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.logoutCloseButton:hover {
+  border-color: #713c4b;
+  background: #713c4b;
+  color: #fff;
+}
+.logoutCloseButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.logoutBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 27px;
+}
+.logoutBrandName {
+  color: #653442;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  direction: ltr;
+}
+.logoutBrandLine {
+  width: 42px;
+  height: 1px;
+  margin: 10px 0 8px;
+  background: linear-gradient(90deg, transparent, #b99470, transparent);
+}
+.logoutBrandTagline {
+  color: #a18a79;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  direction: ltr;
+}
+.logoutIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border: 1px solid #e8d8ca;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f8efea, #fdf7f1);
+  color: #854b59;
+  box-shadow: 0 5px 16px rgba(113, 60, 75, 0.07);
+}
+.logoutIconWrapper svg {
+  width: 23px;
+  height: 23px;
+}
+.logoutModal h2 {
+  margin: 0 0 12px;
+  color: #542b38;
+  font-size: 19px;
+  font-weight: 700;
+}
+.logoutDescription {
+  margin: 0 0 25px;
+  color: #806d69;
+  font-size: 13px;
+  line-height: 2;
+}
+.logoutError {
+  margin: 0 0 14px;
+  color: #b44355;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+.logoutModalActions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.cancelLogoutButton,
+.confirmLogoutButton {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cancelLogoutButton {
+  border: 1px solid #e6d9ce;
+  background: transparent;
+  color: #806d69;
+}
+.cancelLogoutButton:hover:not(:disabled) {
+  border-color: #cbb6a8;
+  background: #f8f1eb;
+  color: #542b38;
+}
+.confirmLogoutButton {
+  border: 1px solid #713c4b;
+  background: linear-gradient(120deg, #713c4b, #895160);
+  color: #fffaf5;
+  box-shadow: 0 4px 12px rgba(113, 60, 75, 0.13);
+}
+.confirmLogoutButton:hover:not(:disabled) {
+  border-color: #542b38;
+  background: #542b38;
+  box-shadow: 0 6px 16px rgba(84, 43, 56, 0.2);
+  transform: translateY(-1px);
+}
+.cancelLogoutButton:disabled,
+.confirmLogoutButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
 @media (max-width: 768px) {
   .loginButton {
     padding: 6px 9px;
@@ -402,8 +681,22 @@
     width: 15px;
     height: 15px;
   }
-}
 
+  .loadingSpinner {
+    width: 14px;
+    height: 14px;
+  }
+  .logoutMenuButton {
+    font-size: clamp(9px, 1.6vw, 15px);
+
+    gap: 5px;
+    padding: 4px 10px;
+  }
+  .logoutMenuButton svg {
+    width: 13px;
+    height: 13px;
+  }
+}
 @media (max-width: 480px) {
   .loginButton {
     padding: 5px 8px;
@@ -510,18 +803,74 @@
     text-align: center;
     white-space: nowrap;
   }
+
+  .loadingSpinner {
+    width: 11px;
+    height: 11px;
+  }
+
+  .logoutModal {
+    max-width: 370px;
+    padding: 34px 24px 26px;
+  }
+  .logoutBrand {
+    margin-bottom: 23px;
+  }
+  .logoutBrandName {
+    font-size: clamp(19px, 5.3vw, 23px);
+  }
+  .logoutBrandTagline {
+    font-size: clamp(6.5px, 1.8vw, 8px);
+  }
+  .logoutIconWrapper {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 17px;
+  }
+  .logoutIconWrapper svg {
+    width: 20px;
+    height: 20px;
+  }
+  .logoutModal h2 {
+    font-size: clamp(9px, 3.1vw, 14px);
+  }
+  .logoutDescription {
+    font-size: clamp(9px, 2.8vw, 11px);
+    margin-bottom: 20px;
+  }
+  .cancelLogoutButton,
+  .confirmLogoutButton {
+    min-height: 38px;
+    font-size: clamp(11px, 2.3vw, 12px);
+  }
+  .logoutMenuButton {
+    font-size: clamp(7px, 2vw, 13px);
+    gap: 5px;
+    padding: 2px 8px;
+  }
+  .logoutMenuButton svg {
+    width: 11px;
+    height: 11px;
+  }
+  .logoutCloseButton {
+    top: 15px;
+    left: 15px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 300px) {
   .loginButton {
     padding: 3px 5px;
-    font-size: 8px;
+    font-size: 9px;
     gap: 3px;
   }
 
   .loginIcon {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
   .modalContent {
     padding: 18px;
@@ -562,6 +911,63 @@
   .testCodeBanner {
     top: 55px;
     padding: 7px 10px;
-    font-size: 8px;
+    font-size: 9px;
+  }
+  .loadingSpinner {
+    width: 9px;
+    height: 9px;
+  }
+
+  .logoutModal {
+    max-width: 300px;
+    padding: 32px 18px 21px;
+  }
+  .logoutBrand {
+    margin-bottom: 20px;
+  }
+  .logoutBrandName {
+    font-size: clamp(14px, 6vw, 18px);
+  }
+  .logoutBrandTagline {
+    font-size: clamp(5px, 2vw, 6.5px);
+  }
+  .logoutIconWrapper {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 16px;
+  }
+  .logoutIconWrapper svg {
+    width: 15px;
+    height: 15px;
+  }
+  .logoutModal h2 {
+    /* font-size: clamp(9px, 3vw, 10px); */
+    font-size: clamp(10px, 3.5vw, 12px);
+  }
+  .logoutDescription {
+    /* font-size: clamp(7px, 2.8vw, 10px); */
+    font-size: clamp(8px, 3vw, 10px);
+    margin-bottom: 20px;
+  }
+  .cancelLogoutButton,
+  .confirmLogoutButton {
+    min-height: 30px;
+    font-size: clamp(7px, 3vw, 10px);
+  }
+  .logoutMenuButton {
+    font-size: clamp(7px, 2vw, 11px);
+    gap: 5px;
+    padding: 1px 6px;
+  }
+  .logoutMenuButton svg {
+    width: 10px;
+    height: 10px;
+  }
+  .logoutCloseButton {
+    top: 14px;
+    left: 14px;
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
   }
 }
